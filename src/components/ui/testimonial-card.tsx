@@ -3,9 +3,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "./avatar";
 import { Card, CardContent, CardHeader } from "./card";
 
 const TestimonialCard = ({
-    companyLogo,
+    companyLogo = "",
+    caseTitle = "",
     text,
-    avatar,
+    avatar = "",
     author,
     designation,
     className = ""
@@ -13,7 +14,7 @@ const TestimonialCard = ({
     return (
         <Card className={cn("h-full col-span-5 flex flex-col justify-between items-start gap-16 hover:shadow-lg transition-shadow", className)}>
             <CardHeader>
-                <img src={companyLogo} alt="company logo" className="h-6" width="120" height="24" loading="lazy" />
+                {caseTitle ? <h3 className="text-lg font-semibold">{caseTitle}</h3> : companyLogo ? <div className="h-6 w-[120px] rounded bg-[#F4F4F7] text-xs text-muted-foreground">Marca</div> : null}
             </CardHeader>
             <CardContent className="flex flex-col gap-10 max-w-[313px]">
                 <p className="">
@@ -23,7 +24,7 @@ const TestimonialCard = ({
                 {/* Author Info */}
                 <div className="flex items-center gap-4">
                     <Avatar className="w-[46px] h-[46px]">
-                        <AvatarImage src={avatar} alt={author} loading="lazy" />
+                        
                         <AvatarFallback className="bg-muted text-foreground">
                             {author.charAt(0).toUpperCase()}
                         </AvatarFallback>

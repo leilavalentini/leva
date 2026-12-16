@@ -1,10 +1,10 @@
 import global from "@/assets/lottie/global-accessibility.json";
 import security from "@/assets/lottie/security-first.json";
-import payment from "@/assets/lottie/swap-your-payment.json";
+import payment from "@/assets/lottie/insights.json";
 import Container from "@/components/container";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { StaggerContainer } from "@/components/ui/motion/stagger";
-import Lottie from "lottie-react";
+import Lottie from "@/components/lottie-animation";
 
 const Values = () => {
     return (
@@ -13,7 +13,7 @@ const Values = () => {
                 {/* Section Header */}
                 <AnimateOnView className="text-center">
                     <h2 className="h2">
-                        Trusted payments<br />without borders
+                        Un sistema de marca<br />mínimo y escalable
                     </h2>
                 </AnimateOnView>
 

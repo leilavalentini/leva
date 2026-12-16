@@ -1,50 +1,26 @@
 "use client";
 import * as SheetPrimitive from "@radix-ui/react-dialog";
-import { LogOut, Menu, User, XIcon, FileText } from "lucide-react";
+import { Menu, XIcon } from "lucide-react";
 
 import React from "react";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { useAuth } from "@/hooks/use-auth";
-import { useAdmin } from "@/hooks/use-admin";
-import { Link, useNavigate } from "react-router-dom";
-import { toast } from "sonner";
+import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import Container from "../../container";
 
 const pages = [
-  {
-    name: "Features",
-    href: "/features"
-  },
-  {
-    name: "Pricing",
-    href: "/pricing"
-  },
-  {
-    name: "Company",
-    href: "/company"
-  },
-  {
-    name: "Blog",
-    href: "/blog"
-  },
-  {
-    name: "Contact",
-    href: "/contact"
-  }
+  { name: "Cómo funciona", href: "/#modelo" },
+  { name: "Audits", href: "/audit-marca" },
+  { name: "Planes", href: "/#planes" },
+  { name: "Casos", href: "/#casos" },
 ]
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [isScrolled, setIsScrolled] = React.useState(false);
-  const { user, profile, signOut } = useAuth();
-  const { isAdmin } = useAdmin();
-  const navigate = useNavigate();
   const scrollRafRef = React.useRef<number | null>(null);
 
   const handleScroll = React.useCallback(() => {
@@ -66,28 +42,6 @@ const Navbar = () => {
 
   const closeSheet = React.useCallback(() => setIsOpen(false), []);
 
-  const handleSignOut = React.useCallback(async () => {
-    await signOut();
-    toast.success("Signed out successfully");
-    navigate("/");
-  }, [signOut, navigate]);
-
-  const getInitials = () => {
-    const first = profile?.first_name || "";
-    const last = profile?.last_name || "";
-    if (first || last) {
-      return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase();
-    }
-    return user?.email?.charAt(0).toUpperCase() || "U";
-  };
-
-  const getDisplayName = () => {
-    if (profile?.first_name) {
-      return profile.first_name;
-    }
-    return user?.email?.split("@")[0] || "User";
-  };
-
   return (
     <header
       className={cn(
@@ -98,64 +52,22 @@ const Navbar = () => {
       )}>
       <Container className="flex justify-between items-center">
         <Link to="/" className="flex items-center space-x-2 xl:w-[35%] md:w-[30%] w-fit">
-          <img src="/images/common/logo.svg" alt="Revio" className="h-[21px] max-w-[87px]" />
+          <span className="h-[21px] w-[87px] text-white text-2xl font-bold leading-[21px] tracking-tight">LEVA</span>
         </Link>
 
         {/* <!-- Mobile --> */}
         <div className="flex items-center gap-2 lg:hidden">
-          {user ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-2 focus:outline-none">
-                  <Avatar className="h-9 w-9 border border-white/20">
-                    <AvatarImage src={profile?.avatar_url || undefined} />
-                    <AvatarFallback className="bg-primary/20 text-primary text-sm">
-                      {getInitials()}
-                    </AvatarFallback>
-                  </Avatar>
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 bg-black border-white/10 z-50">
-                <div className="px-3 py-2">
-                  <p className="text-sm text-white">Hi, {getDisplayName()}</p>
-                  <p className="text-xs text-muted-foreground truncate">{user.email}</p>
-                </div>
-                <DropdownMenuSeparator className="bg-white/10" />
-                {isAdmin && (
-                  <>
-                    <DropdownMenuItem asChild className="text-white hover:bg-white/10 cursor-pointer">
-                      <Link to="/dashboard/blog" className="flex items-center">
-                        <FileText className="mr-2 h-4 w-4" />
-                        Blog Dashboard
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator className="bg-white/10" />
-                  </>
-                )}
-                <DropdownMenuItem asChild className="text-white hover:bg-white/10 cursor-pointer">
-                  <Link to="/dashboard/profile" className="flex items-center">
-                    <User className="mr-2 h-4 w-4" />
-                    Profile
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator className="bg-white/10" />
-                <DropdownMenuItem onClick={handleSignOut} className="text-red-400 hover:bg-white/10 cursor-pointer">
-                  <LogOut className="mr-2 h-4 w-4" />
-                  Sign out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : null}
+
           <Sheet
             open={isOpen}
             onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <div
+              <button aria-label="Abrir menú"
                 className="cursor-pointer lg:hidden text-white h-11 w-11 flex items-center justify-center">
                 <Menu
                   className="w-6 h-6"
                 />
-              </div>
+              </button>
             </SheetTrigger>
 
             <SheetContent
@@ -165,14 +77,14 @@ const Navbar = () => {
                 <SheetHeader className="flex flex-row justify-between border-b border-foreground">
                   <SheetTitle className="flex items-center">
                     <Link to="/" className="flex items-center" onClick={closeSheet}>
-                      <img src="/images/common/logo.svg" alt="Revio" className="h-4" />
+                      <span className="text-white font-bold tracking-tight">LEVA</span>
                     </Link>
                   </SheetTitle>
                   <div className="flex items-center gap-2">
                     <SheetPrimitive.Close
                       className="h-11 w-11 flex items-center justify-center data-[state=open]:bg-white right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 disabled:pointer-events-none">
                       <XIcon className="size-5 text-white" />
-                      <span className="sr-only">Close</span>
+                      <span className="sr-only">Cerrar</span>
                     </SheetPrimitive.Close>
                   </div>
                 </SheetHeader>
@@ -183,11 +95,9 @@ const Navbar = () => {
                         {page.name}
                       </Link>
                     ))}
-                    {!user && (
-                      <Button asChild variant="gray" size="default" className="mt-4 w-full">
-                        <Link to="/signup" onClick={closeSheet}>Get Started</Link>
-                      </Button>
-                    )}
+                    <Button asChild variant="gray" size="default" className="mt-4 w-full">
+                      <Link to="/audit-marca" onClick={closeSheet}>Auditar mi marca</Link>
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -211,54 +121,7 @@ const Navbar = () => {
         </NavigationMenu>
 
         <div className="hidden lg:flex gap-2 items-center xl:w-[35%] md:w-[30%] w-fit justify-end">
-          {user ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-3 focus:outline-none hover:opacity-80 transition-opacity">
-                  <span className="text-sm text-white">Hi, {getDisplayName()}</span>
-                  <Avatar className="h-10 w-10 border border-white/20">
-                    <AvatarImage src={profile?.avatar_url || undefined} />
-                    <AvatarFallback className="bg-primary/20 text-primary">
-                      {getInitials()}
-                    </AvatarFallback>
-                  </Avatar>
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56 bg-black border-white/10 z-50">
-                <div className="px-3 py-2">
-                  <p className="text-sm font-medium text-white">{profile?.first_name} {profile?.last_name}</p>
-                  <p className="text-xs text-muted-foreground truncate">{user.email}</p>
-                </div>
-                <DropdownMenuSeparator className="bg-white/10" />
-                {isAdmin && (
-                  <>
-                    <DropdownMenuItem asChild className="text-white hover:bg-white/10 cursor-pointer">
-                      <Link to="/dashboard/blog" className="flex items-center">
-                        <FileText className="mr-2 h-4 w-4" />
-                        Blog Dashboard
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator className="bg-white/10" />
-                  </>
-                )}
-                <DropdownMenuItem asChild className="text-white hover:bg-white/10 cursor-pointer">
-                  <Link to="/dashboard/profile" className="flex items-center">
-                    <User className="mr-2 h-4 w-4" />
-                    Profile
-                  </Link>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator className="bg-white/10" />
-                <DropdownMenuItem onClick={handleSignOut} className="text-red-400 hover:bg-white/10 cursor-pointer">
-                  <LogOut className="mr-2 h-4 w-4" />
-                  Sign out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <Button asChild variant="gray" size="default">
-              <Link to="/signup">Get Started</Link>
-            </Button>
-          )}
+          <Button asChild variant="gray" size="default"><Link to="/audit-marca">Auditar mi marca</Link></Button>
         </div>
       </Container>
     </header>

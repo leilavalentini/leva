@@ -8,14 +8,10 @@ import { Link } from "react-router-dom";
 
 const MobileApp = () => {
   const features = [
-    {
-      title: "Manage Anywhere, Anytime",
-      description: "Track payments, approve transactions, and view reports instantly with the Revio mobile app.",
-    },
-    {
-      title: "Card Management",
-      description: "Freeze, unfreeze, or set limits on company cards directly from your phone.",
-    },
+    { title: "Sesión estratégica", description: "Definimos las prioridades del mes." },
+    { title: "Backlog priorizado", description: "Ordenamos qué se hace primero y por qué." },
+    { title: "Entregas", description: "Diseño aplicado, listo para usar." },
+    { title: "Reporte", description: "Lo hecho y lo que sigue." },
   ];
 
   return (
@@ -31,7 +27,7 @@ const MobileApp = () => {
             className="md:mb-4 mb-1.5"
           >
             <Badge variant="secondary">
-              Download App
+              Un mes con Leva
             </Badge>
           </AnimateOnView>
 
@@ -43,7 +39,7 @@ const MobileApp = () => {
             className="md:mb-6 mb-3"
           >
             <h2 className="h2 text-white">
-              All in one secure mobile app.
+              Cómo es un mes de trabajo
             </h2>
           </AnimateOnView>
 
@@ -54,7 +50,7 @@ const MobileApp = () => {
             delay={0.4}
             className="md:mb-6 mb-3"
           >
-            <p className="text-lg text-white">Give your team Revio cards and simplify business spending</p>
+            <p className="text-lg text-white">Tu tiempo: [X min por semana].</p>
           </AnimateOnView>
 
           {/* Features List */}
@@ -91,8 +87,8 @@ const MobileApp = () => {
             className="mb-6"
           >
             <Button asChild>
-              <Link to="/download">
-                Download app
+              <Link to="/#planes">
+                Ver planes
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </Button>
@@ -106,14 +102,7 @@ const MobileApp = () => {
           delay={0.6}
           className="flex justify-center lg:justify-end"
         >
-          <img 
-            className="relative max-w-[434px] w-full aspect-[434/645]" 
-            src="/images/homepage/phone.webp" 
-            alt="Revio mobile app" 
-            width="434"
-            height="645"
-            loading="lazy"
-          />
+          <div className="relative max-w-[434px] w-full sm:w-[434px] aspect-[434/645] rounded-3xl bg-[#F4F4F7] flex items-center justify-center p-8 text-center text-muted-foreground">Reporte mensual · [IMAGEN]</div>
 
         </AnimateOnView>
       </Container>

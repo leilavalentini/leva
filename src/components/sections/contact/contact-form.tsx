@@ -21,18 +21,18 @@ import * as z from "zod";
 const phoneRegex = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/;
 
 const contactFormSchema = z.object({
-  firstName: z.string().min(2, "First name must be at least 2 characters"),
-  lastName: z.string().min(2, "Last name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
+  firstName: z.string().min(2, "El nombre debe tener al menos 2 caracteres"),
+  lastName: z.string().min(2, "El apellido debe tener al menos 2 caracteres"),
+  email: z.string().email("Introduce un email válido"),
   phone: z
     .string()
     .optional()
     .refine(
       (val) => !val || phoneRegex.test(val),
-      "Please enter a valid phone number"
+      "Introduce un teléfono válido"
     ),
-  subject: z.string().min(3, "Subject must be at least 3 characters"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
+  subject: z.string().min(3, "El asunto debe tener al menos 3 caracteres"),
+  message: z.string().min(10, "El mensaje debe tener al menos 10 caracteres"),
 });
 
 type ContactFormValues = z.infer<typeof contactFormSchema>;
@@ -60,8 +60,8 @@ const ContactForm = () => {
 
       // Show success toast
       toast({
-        title: "Message sent successfully!",
-        description: "We'll get back to you as soon as possible.",
+        title: "¡Mensaje enviado!",
+        description: "Te responderemos lo antes posible.",
         variant: "default",
       });
 
@@ -81,13 +81,13 @@ const ContactForm = () => {
     } catch (error) {
       // Show error toast
       toast({
-        title: "Failed to send message",
-        description: "Please try again later or contact us directly.",
+        title: "No se pudo enviar el mensaje",
+        description: "Inténtalo de nuevo más tarde o contacta con nosotros.",
         variant: "destructive",
       });
       
       // Show error state
-      setError("Failed to send message. Please try again later.");
+      setError("No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.");
       
       // Reset error state after 5 seconds
       setTimeout(() => {
@@ -102,29 +102,27 @@ const ContactForm = () => {
         {/* Header Section */}
         <div className="text-center max-w-[612px] mx-auto">
           <h1 className="h2 mb-4">
-            Connect with our support team
+            Cuéntanos sobre tu marca
           </h1>
           <p className="">
-            At Revio, we value clear communication and prompt support. Whether
-            you have questions about our platform, need assistance with your
-            integration.
+            Tu marca, tu web y lo que quieres mejorar. Cuéntanos dónde estás y qué necesitas.
           </p>
         </div>
 
         {/* Form Section */}
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 max-w-[822px] mx-auto">
-            {/* First Name and Last Name - Two Columns */}
+            {/* Nombre and Apellido - Two Columns */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField
                 control={form.control}
                 name="firstName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>First Name</FormLabel>
+                    <FormLabel>Nombre</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="First Name"
+                        placeholder="Nombre"
                         {...field}
                         className="bg-card border-muted focus:border-primary"
                       />
@@ -138,10 +136,10 @@ const ContactForm = () => {
                 name="lastName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Last Name</FormLabel>
+                    <FormLabel>Apellido</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Last Name"
+                        placeholder="Apellido"
                         {...field}
                         className="bg-card border-muted focus:border-primary"
                       />
@@ -152,7 +150,7 @@ const ContactForm = () => {
               />
             </div>
 
-            {/* Email and Phone - Two Columns */}
+            {/* Email and Teléfono - Two Columns */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField
                 control={form.control}
@@ -163,7 +161,7 @@ const ContactForm = () => {
                     <FormControl>
                       <Input
                         type="email"
-                        placeholder="Your Email"
+                        placeholder="Tu email"
                         {...field}
                         className="bg-card border-muted focus:border-primary"
                       />
@@ -177,11 +175,11 @@ const ContactForm = () => {
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Phone</FormLabel>
+                    <FormLabel>Teléfono</FormLabel>
                     <FormControl>
                       <Input
                         type="tel"
-                        placeholder="Phone"
+                        placeholder="Teléfono"
                         {...field}
                         className="bg-card border-muted focus:border-primary"
                       />
@@ -192,16 +190,16 @@ const ContactForm = () => {
               />
             </div>
 
-            {/* Subject - Full Width */}
+            {/* Asunto - Full Width */}
             <FormField
               control={form.control}
               name="subject"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Subject</FormLabel>
+                  <FormLabel>Asunto</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="Subject"
+                      placeholder="Asunto"
                       {...field}
                       className="bg-card border-muted focus:border-primary"
                     />
@@ -211,16 +209,16 @@ const ContactForm = () => {
               )}
             />
 
-            {/* Message - Full Width */}
+            {/* Mensaje - Full Width */}
             <FormField
               control={form.control}
               name="message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Message</FormLabel>
+                  <FormLabel>Mensaje</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Type Message"
+                      placeholder="Escribe tu mensaje"
                       className="min-h-[120px] bg-card border-muted focus:border-primary"
                       {...field}
                     />
@@ -237,7 +235,7 @@ const ContactForm = () => {
                 className="bg-primary text-white hover:bg-primary/90 w-full"
                 disabled={form.formState.isSubmitting}
               >
-                Send a Message
+                Enviar mensaje
                 <ArrowRight className="h-4 w-4" />
               </Button>
               <p 
@@ -246,7 +244,7 @@ const ContactForm = () => {
                   isSuccess ? "text-green-500 opacity-100" : "opacity-0 invisible"
                 )}
               >
-                Message sent successfully! We'll get back to you soon.
+                ¡Mensaje enviado! Te responderemos pronto.
               </p>
               <p 
                 className={cn(

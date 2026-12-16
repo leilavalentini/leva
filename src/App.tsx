@@ -20,6 +20,8 @@ import BlogDashboard from "./pages/dashboard/blog";
 import BlogEditor from "./pages/dashboard/blog/editor";
 import Features from "./pages/features";
 import Home from "./pages/home";
+import BrandAudit from "./pages/audit-marca";
+import CROAudit from "./pages/cro-audit";
 import CookiePolicyPage from "./pages/legal/cookie-policy";
 import PrivacyPolicyPage from "./pages/legal/privacy-&-policy";
 import TermsAndConditionPage from "./pages/legal/terms-&-condition";
@@ -46,6 +48,8 @@ const App = () => (
           <AuthProvider>
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/audit-marca" element={<BrandAudit />} />
+              <Route path="/cro-audit" element={<CROAudit />} />
               <Route path="/company" element={<Company />} />
               <Route path="/features" element={<Features />} />
               <Route path="/pricing" element={<Pricing />} />

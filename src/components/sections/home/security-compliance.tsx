@@ -9,18 +9,18 @@ import { Link } from "react-router-dom";
 const SecurityCompliance = () => {
   const features = [
     {
-      title: "Fully Licensed & Compliant",
-      description: "Revio operates under strict financial regulations, ensuring your business is always backed by secure practices.",
+      title: "Tu marca se ve distinta en cada aplicación.",
+      description: "Sin un manual, cada persona interpreta tu marca a su manera.",
       highlighted: false,
     },
     {
-      title: "100% Digital Experience",
-      description: "Revio is built as a modern online payment platform—designed to handle all your business transactions seamlessly, anywhere, anytime.",
+      title: "Tu logo lo hizo una IA, pero nadie decidió qué tiene que comunicar.",
+      description: "Una pieza sin estrategia se ve bien sola y mal junto a las demás.",
       highlighted: true,
     },
     {
-      title: "Independent & Reliable",
-      description: "Revio owns its core infrastructure, giving you direct access to payment processing without relying on third-party providers.",
+      title: "Tu web se ve bien, pero no responde al propósito o a la identidad de tu marca.",
+      description: "Un diseño lindo no es lo mismo que una web que trabaja para tu negocio.",
       highlighted: false,
     },
   ];
@@ -37,7 +37,7 @@ const SecurityCompliance = () => {
               className="flex items-center gap-2 md:mb-4 mb-1.5"
             >
               <Badge>
-                Security
+                El problema
               </Badge>
             </AnimateOnView>
 
@@ -47,7 +47,7 @@ const SecurityCompliance = () => {
               delay={0.1}
               className="h2"
             >
-              Security & Compliance
+              <h2>Los clientes no confían en una marca que cambia cada vez que la ven.</h2>
             </AnimateOnView>
           </div>
 
@@ -56,8 +56,8 @@ const SecurityCompliance = () => {
             delay={0.3}
           >
             <Button asChild>
-              <Link to="/contact">
-                Get Started for Free
+              <Link to="/audit-marca">
+                Auditar mi marca
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
@@ -73,7 +73,7 @@ const SecurityCompliance = () => {
               delay={index * 0.1}
             >
 
-              <Card className="h-full p-[30px] hover:scale-[0.9] hover:bg-revio-light-pink transition-all">
+              <Card className={`h-full p-[30px] hover:scale-[0.9] hover:bg-revio-light-pink transition-all ${feature.highlighted ? "bg-revio-light-pink" : ""}`}>
                 <CardContent className="flex flex-col justify-between gap-y-[100px] h-full">
                   <h3 className="h5 max-w-[235px]">
                     {feature.title}
@@ -94,11 +94,11 @@ const SecurityCompliance = () => {
           className="p-[27px] bg-revio-light-green flex flex-col md:flex-row items-center justify-center gap-3"
         >
           <p className="text-foreground text-lg text-center md:text-left max-w-[400px] md:max-w-full">
-            ⚡️ The complete solution to accept money, make payments, and manage finances effortlessly.
+            Lo que no vas a encontrar en Leva: logos aislados, webs aisladas ni video.
           </p>
           <Button className="bg-foreground text-background hover:bg-foreground/90" asChild>
-            <Link to="/contact">
-              Get Started for Free
+            <Link to="/#modelo">
+              Ver cómo trabajamos
               <ArrowRight className="w-5 h-5" />
             </Link>
           </Button>

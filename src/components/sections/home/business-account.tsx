@@ -1,5 +1,5 @@
 import insights from "@/assets/lottie/insights.json";
-import revioPay from "@/assets/lottie/revio-pay.json";
+import settled from "@/assets/lottie/settled.json";
 import sheild from "@/assets/lottie/sheild.json";
 import Container from "@/components/container";
 import { Badge } from "@/components/ui/badge";
@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { StaggerContainer } from "@/components/ui/motion/stagger";
 import { AnimatePresence, motion } from "framer-motion";
-import Lottie from "lottie-react";
+import Lottie from "@/components/lottie-animation";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -18,36 +18,41 @@ const BusinessAccount = () => {
   const tabs = [
     {
       icon: "/images/icons/bank.svg",
-      title: "Payment Automation",
-      badge: "Business Account",
-      heading: "Simplified payments with Revio pay",
-      description: "Streamline transactions and manage high-value payments effortlessly.",
-      lottie: revioPay,
-      link: "/contact",
+      title: "Diagnosticar",
+      badge: "Paso 01",
+      heading: "Primero, saber dónde se fragmenta tu marca",
+      description: "Auditamos tu marca y tu web punto por punto, con hallazgos verificables.",
+      lottie: insights,
+      link: "/audit-marca",
     },
     {
       icon: "/images/icons/growth-arrow.svg",
-      title: "Built to Grow",
-      badge: "Scalable Solutions",
-      heading: "Scale your business with confidence",
-      description: "Built to handle growth from startup to enterprise with flexible payment infrastructure.",
-      lottie: insights,
-      link: "/contact",
+      title: "Construir",
+      badge: "Paso 02",
+      heading: "Construimos tu sistema mínimo",
+      description: "Estrategia, manual y aplicaciones clave: lo mínimo que funciona, en los primeros 3 meses.",
+      lottie: sheild,
+      link: "/#planes",
     },
     {
       icon: "/images/icons/globe.svg",
-      title: "Go Worldwide",
-      badge: "Global Payments",
-      heading: "Accept payments from anywhere in the world",
-      description: "Expand globally with multi-currency support and local payment methods worldwide.",
-      lottie: sheild,
-      link: "/contact",
+      title: "Sostener",
+      badge: "Paso 03",
+      heading: "Lo sostenemos y lo escalamos, mes a mes",
+      description: "Cada mes aplicamos, ajustamos y hacemos crecer el sistema con tu negocio.",
+      lottie: settled,
+      link: "/#planes",
     },
   ];
 
   return (
-    <section className="md:pt-20 xl:pt-32 pt-12 md:pb-20 xl:pb-32 pb-12" id="business-account">
+    <section className="md:pt-20 xl:pt-32 pt-12 md:pb-20 xl:pb-32 pb-12" id="modelo">
       <Container className="space-y-2xl">
+        <StaggerContainer className="max-w-[683px]">
+          <AnimateOnView blur className="mb-4"><Badge>Cómo funciona</Badge></AnimateOnView>
+          <AnimateOnView blur delay={0.1}><h2 className="h2 mb-6">Ayudamos a las marcas que todavía no tienen su estrategia y ecosistema definido.</h2></AnimateOnView>
+          <AnimateOnView delay={0.2}><p className="text-lg">Estrategia y aplicaciones conectadas en un solo sistema que crece con tu negocio.</p></AnimateOnView>
+        </StaggerContainer>
         {/* Top Tabs Section */}
         <div className="flex justify-center w-full">
           <motion.div
@@ -63,6 +68,7 @@ const BusinessAccount = () => {
                 <button
                   key={index}
                   onClick={() => setActiveTab(index)}
+                  aria-pressed={isActive}
                   className={`
                     flex items-center gap-4 p-[10px] rounded-[12px] transition-all duration-300 w-full justify-start
                     ${isActive
@@ -74,7 +80,7 @@ const BusinessAccount = () => {
                   <div className="shrink-0 w-10 h-10">
                     <img
                       src={tab.icon}
-                      alt={tab.title}
+                      alt=""
                       width="40"
                       height="40"
                       loading="lazy" />
@@ -130,7 +136,7 @@ const BusinessAccount = () => {
                 >
                   <Button asChild>
                     <Link to={tabs[activeTab].link}>
-                      Get Started for Free
+                      {activeTab === 0 ? "Auditar mi marca" : "Ver planes"}
                       <ArrowRight className="w-5 h-5" />
                     </Link>
                   </Button>

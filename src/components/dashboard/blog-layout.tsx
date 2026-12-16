@@ -76,7 +76,7 @@ const BlogLayout = ({ children, breadcrumbs }: BlogLayoutProps) => {
         <Sidebar collapsible="icon">
           <SidebarHeader>
             <Link to="/" className="flex items-center gap-2 px-2">
-              <img src="/images/common/logo.svg" alt="Revio" className="h-5" />
+              <span className="h-5 font-bold text-white tracking-tight">LEVA</span>
             </Link>
           </SidebarHeader>
 

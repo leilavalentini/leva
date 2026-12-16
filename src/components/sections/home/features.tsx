@@ -23,15 +23,15 @@ const items: (FeatureItem | LottieItem)[] = [
     id: "fast-reliable",
     type: "feature",
     icon: "/images/icons/star.svg",
-    title: "Fast & Reliable",
-    description: "Real-time processing with near-zero downtime."
+    title: "Logo",
+    description: "Lo hizo: una IA"
   },
   {
     id: "flex-integrations",
     type: "feature",
     icon: "/images/icons/arrow.svg",
-    title: "Flexible Integrations",
-    description: "Works with your favorite platforms or custom APIs."
+    title: "Web",
+    description: "Lo hizo: una plantilla de Wix"
   },
   {
     id: "coin-animation",
@@ -41,15 +41,15 @@ const items: (FeatureItem | LottieItem)[] = [
     id: "transparent-pricing",
     type: "feature",
     icon: "/images/icons/tag.svg",
-    title: "Transparent Pricing",
-    description: "Only pay per transaction—no hidden fees."
+    title: "Redes",
+    description: "Lo hizo: Canva"
   },
   {
     id: "global-reach",
     type: "feature",
     icon: "/images/icons/globe.svg",
-    title: "Global Reach",
-    description: "Accept multiple & local payment methods."
+    title: "Presentaciones",
+    description: "Lo hizo: un Word del equipo"
   },
 ];
 
@@ -124,8 +124,8 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
       <Container className="md:space-y-10 xl:space-y-2xl space-y-8">
         {/* Section header */}
         <AnimateOnView>
-          <h2 className="h4 text-center max-w-[389px] mx-auto mb-4">
-            Fast, secure, and flexible <span className="text-muted-foreground">payment solutions</span>
+          <h2 className="h4 text-center max-w-[683px] mx-auto mb-4">
+            ¿Qué es una marca fragmentada? <span className="text-muted-foreground">Cada pieza la hizo alguien distinto, con otra herramienta y otro criterio.</span>
           </h2>
         </AnimateOnView>
 
@@ -142,11 +142,7 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
                     <CardContent className="h-full flex items-center justify-center p-0 sm:p-6">
                       <div ref={lottieContainerRef} className="w-32 h-32 sm:w-40 sm:h-40 md:w-full md:h-full relative">
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={isDesktop ? { x, y, scale } : {}}>
-                          <img
-                            src="/images/coin.svg"
-                            alt="Coin"
-                            className="w-full h-full object-cover"
-                          />
+                          <div className="w-full h-full min-h-32 rounded-lg bg-[#F4F4F7] flex flex-col items-center justify-center text-center p-4"><p className="font-semibold">Tu marca hoy</p><p className="text-sm text-muted-foreground mt-2">5 piezas · 5 criterios</p></div>
                         </motion.div>
                       </div>
                     </CardContent>
@@ -170,6 +166,7 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
             );
           })}
         </div>
+        <AnimateOnView className="text-center text-lg">Tu cliente no ve una marca: ve piezas sueltas.</AnimateOnView>
       </Container>
     </section>
   );

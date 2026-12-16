@@ -15,11 +15,11 @@ const SEO = ({
     description,
     canonicalUrl,
     ogType = "website",
-    ogImage = "/og-image.jpg",
+    ogImage = "/favicon.svg",
     twitterCard = "summary_large_image",
     jsonLd,
 }: SEOProps) => {
-    const siteUrl = "https://morganblake.com";
+    const siteUrl = "https://byleva.com";
     const fullUrl = `${siteUrl}${canonicalUrl}`;
     const fullImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
 
@@ -37,8 +37,8 @@ const SEO = ({
             <meta property="og:url" content={fullUrl} />
             <meta property="og:image" content={fullImageUrl} />
             <meta property="og:image:alt" content={title} />
-            <meta property="og:site_name" content="Lovable" />
-            <meta property="og:locale" content="en_US" />
+            <meta property="og:site_name" content="Leva" />
+            <meta property="og:locale" content="es_ES" />
 
             {/* Twitter Card Meta Tags */}
             <meta name="twitter:card" content={twitterCard} />
@@ -46,11 +46,11 @@ const SEO = ({
             <meta name="twitter:description" content={description} />
             <meta name="twitter:image" content={fullImageUrl} />
             <meta name="twitter:image:alt" content={title} />
-            <meta name="twitter:site" content="@revio.photo" />
-            <meta name="twitter:creator" content="@revio.photo" />
+            <meta name="twitter:site" content="@byleva" />
+            <meta name="twitter:creator" content="@byleva" />
 
             {/* Additional Meta Tags */}
-            <meta name="author" content="Revio" />
+            <meta name="author" content="Leila Valentini" />
             <meta name="robots" content="index, follow" />
             <meta name="googlebot" content="index, follow" />
 
