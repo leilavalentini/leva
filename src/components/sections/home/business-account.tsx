@@ -150,8 +150,8 @@ const BusinessAccount = () => {
 
             {/* Prominent Black Card - Foreground */}
             <AnimatePresence mode="wait">
-              <div aria-hidden="true">
-                <Lottie animationData={tabs[activeTab].lottie} loop={true} />
+              <div key={activeTab} aria-hidden="true">
+                <Lottie key={activeTab} animationData={tabs[activeTab].lottie} loop={true} />
               </div>
             </AnimatePresence>
           </div>

@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { StaggerContainer } from "@/components/ui/motion/stagger";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Container from "../../container";
@@ -10,7 +9,6 @@ import { Badge } from "../../ui/badge";
 const Hero = ({ heroRef }: {
   heroRef?: React.RefObject<HTMLElement> | null
 }) => {
-  const isMobile = useIsMobile();
   
   return (
     <section ref={heroRef} className="relative min-h-screen bg-black overflow-hidden banner-top-padding md:pb-20 lg:pb-24 pb-[60px]">
@@ -62,36 +60,10 @@ const Hero = ({ heroRef }: {
         </StaggerContainer>
 
         <AnimateOnView delay={0.7} className="text-center text-muted text-sm">RenovaVita · del audit a la web completa · [DATO]  ·  Fuerteventura Surfskate · CRO Audit · [DATO]</AnimateOnView>
-        {/* 3D Visual Composition */}
-        <div className="relative flex justify-between xl:gap-10 gap-4 flex-wrap lg:flex-nowrap mt-[50px] xl:mt-24 max-w-[904px] mx-auto">
-          {/* Credit Card - Left */}
-          <div className="relative z-10 w-full sm:w-[395px]">
-            <AnimateOnView
-              delay={0.6}
-              className={`relative sm:max-w-[395px] w-full aspect-[395/257] ${isMobile ? '' : 'animate-float'}`}
-              style={{ perspective: "1000px" }}
-            >
-              <div className="w-full h-full rounded-2xl bg-[#F4F4F7] p-8 flex flex-col justify-between text-black">
-                <span className="text-sm">Logo</span>
-                <span className="self-center border-2 border-black rounded-full px-8 py-3 text-3xl font-bold">marca</span>
-                <span className="text-sm text-muted-foreground">Lo hizo: una IA</span>
-              </div>
-            </AnimateOnView>
-          </div>
-
-          {/* Dashboard Widget - Right */}
-          <div className="relative z-10 w-full sm:w-[307px]">
-            <AnimateOnView
-              delay={0.7}
-              className={`relative sm:max-w-[307px] w-full aspect-[307/137] ${isMobile ? '' : 'animate-float-slow'}`}
-            >
-              <div className="w-full h-full rounded-xl bg-[#F4F4F7] p-5 flex flex-col justify-between text-black">
-                <span className="text-xs uppercase tracking-widest">Web</span>
-                <span className="text-3xl italic font-serif">Marca</span>
-                <span className="text-xs text-muted-foreground">Lo hizo: una plantilla de Wix</span>
-              </div>
-            </AnimateOnView>
-          </div>
+        <div className="relative mx-auto mt-[50px] xl:mt-24 max-w-[760px] w-full">
+          <AnimateOnView delay={0.6}>
+            <img src="/animations/leva-sistema.svg" alt="Piezas sueltas que se ordenan en un sistema de marca" className="w-full h-auto" width="1200" height="800" loading="eager" />
+          </AnimateOnView>
         </div>
       </Container>
     </section>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" height="100%" fill="none" role="img" aria-label="Piezas sueltas que se ordenan en un sistema">
+  <g>
+    <animateTransform attributeName="transform" type="rotate" dur="10s" repeatCount="indefinite"
+      values="0 600 400; 0 600 400; 0 600 400; 90 600 400; 0 600 400; 0 600 400" keyTimes="0; 0.2; 0.4; 0.799; 0.8; 1"
+      calcMode="spline" keySplines="0 0 1 1; 0.65 0 0.35 1; 0.45 0 0.55 1; 0 0 1 1; 0 0 1 1"/>
+    <circle cx="170" cy="330" r="110" fill="#6142FF" fill-opacity="0" stroke="#8A8A8A" stroke-width="2" stroke-dasharray="4 10">
+      <animate attributeName="cx" dur="10s" repeatCount="indefinite" values="170;170;600;600;170" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="cy" dur="10s" repeatCount="indefinite" values="330;330;275;275;330" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="r" dur="10s" repeatCount="indefinite" values="110;110;125;125;110" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="stroke-width" dur="10s" repeatCount="indefinite" values="2;2;4;4;2" keyTimes="0;0.2;0.4;0.8;1"/>
+      <animate attributeName="stroke-dasharray" dur="10s" repeatCount="indefinite" values="4 10;4 10;1000 0;1000 0;4 10" keyTimes="0;0.2;0.4;0.8;1"/>
+      <animate attributeName="stroke" dur="10s" repeatCount="indefinite" values="#8A8A8A;#8A8A8A;#6142FF;#6142FF;#8A8A8A" keyTimes="0;0.2;0.4;0.8;1"/>
+      <animate attributeName="fill-opacity" dur="10s" repeatCount="indefinite" values="0;0;0;0.16;0.16;0;0" keyTimes="0;0.2;0.4;0.5;0.75;0.8;1"/>
+    </circle>
+    <circle cx="460" cy="470" r="165" fill="#6142FF" fill-opacity="0" stroke="#6142FF" stroke-width="14">
+      <animate attributeName="cx" dur="10s" repeatCount="indefinite" values="460;460;725;725;460" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="cy" dur="10s" repeatCount="indefinite" values="470;470;400;400;470" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="r" dur="10s" repeatCount="indefinite" values="165;165;125;125;165" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="stroke-width" dur="10s" repeatCount="indefinite" values="14;14;4;4;14" keyTimes="0;0.2;0.4;0.8;1"/>
+      <animate attributeName="fill-opacity" dur="10s" repeatCount="indefinite" values="0;0;0;0.16;0.16;0;0" keyTimes="0;0.2;0.4;0.5;0.75;0.8;1"/>
+    </circle>
+    <circle cx="760" cy="300" r="90" fill="#6142FF" fill-opacity="0" stroke="#8A8A8A" stroke-width="5" stroke-dasharray="26 18">
+      <animate attributeName="cx" dur="10s" repeatCount="indefinite" values="760;760;600;600;760" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="cy" dur="10s" repeatCount="indefinite" values="300;300;525;525;300" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="r" dur="10s" repeatCount="indefinite" values="90;90;125;125;90" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="stroke-width" dur="10s" repeatCount="indefinite" values="5;5;4;4;5" keyTimes="0;0.2;0.4;0.8;1"/>
+      <animate attributeName="stroke-dasharray" dur="10s" repeatCount="indefinite" values="26 18;26 18;1000 0;1000 0;26 18" keyTimes="0;0.2;0.4;0.8;1"/>
+      <animate attributeName="stroke" dur="10s" repeatCount="indefinite" values="#8A8A8A;#8A8A8A;#6142FF;#6142FF;#8A8A8A" keyTimes="0;0.2;0.4;0.8;1"/>
+      <animate attributeName="fill-opacity" dur="10s" repeatCount="indefinite" values="0;0;0;0.16;0.16;0;0" keyTimes="0;0.2;0.4;0.5;0.75;0.8;1"/>
+    </circle>
+    <circle cx="1030" cy="500" r="135" fill="#6142FF" fill-opacity="0" stroke="#6B6B6B" stroke-width="8">
+      <animate attributeName="cx" dur="10s" repeatCount="indefinite" values="1030;1030;475;475;1030" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="cy" dur="10s" repeatCount="indefinite" values="500;500;400;400;500" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="r" dur="10s" repeatCount="indefinite" values="135;135;125;125;135" keyTimes="0;0.2;0.4;0.8;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.35 1;0 0 1 1;0.65 0 0.35 1"/>
+      <animate attributeName="stroke-width" dur="10s" repeatCount="indefinite" values="8;8;4;4;8" keyTimes="0;0.2;0.4;0.8;1"/>
+      <animate attributeName="stroke" dur="10s" repeatCount="indefinite" values="#6B6B6B;#6B6B6B;#6142FF;#6142FF;#6B6B6B" keyTimes="0;0.2;0.4;0.8;1"/>
+      <animate attributeName="fill-opacity" dur="10s" repeatCount="indefinite" values="0;0;0;0.16;0.16;0;0" keyTimes="0;0.2;0.4;0.5;0.75;0.8;1"/>
+    </circle>
+    <circle cx="600" cy="400" r="0" fill="#6142FF">
+      <animate attributeName="r" dur="10s" repeatCount="indefinite" values="0;0;0;30;30;0;0" keyTimes="0;0.2;0.4;0.5;0.75;0.8;1" calcMode="spline" keySplines="0 0 1 1;0 0 1 1;0.2 0 0.2 1;0 0 1 1;0.65 0 0.35 1;0 0 1 1"/>
+    </circle>
+  </g>
+</svg>
