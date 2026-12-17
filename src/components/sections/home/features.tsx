@@ -3,12 +3,13 @@ import FeatureCard from "@/components/ui/feature-card";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { Globe, PenTool, Presentation, Share2, type LucideIcon } from "lucide-react";
 import { Card, CardContent } from "../../ui/card";
 
 type FeatureItem = {
   id: string;
   type: "feature";
-  icon: string;
+  icon: LucideIcon;
   title: string;
   description: string;
 };
@@ -22,14 +23,14 @@ const items: (FeatureItem | LottieItem)[] = [
   {
     id: "fast-reliable",
     type: "feature",
-    icon: "/images/icons/star.svg",
+    icon: PenTool,
     title: "Logo",
     description: "Lo hizo: una IA"
   },
   {
     id: "flex-integrations",
     type: "feature",
-    icon: "/images/icons/arrow.svg",
+    icon: Globe,
     title: "Web",
     description: "Lo hizo: una plantilla de Wix"
   },
@@ -40,14 +41,14 @@ const items: (FeatureItem | LottieItem)[] = [
   {
     id: "transparent-pricing",
     type: "feature",
-    icon: "/images/icons/tag.svg",
+    icon: Share2,
     title: "Redes",
     description: "Lo hizo: Canva"
   },
   {
     id: "global-reach",
     type: "feature",
-    icon: "/images/icons/globe.svg",
+    icon: Presentation,
     title: "Presentaciones",
     description: "Lo hizo: un Word del equipo"
   },
@@ -142,7 +143,7 @@ const Features = ({ heroRef }: { heroRef?: React.RefObject<HTMLElement> | null }
                     <CardContent className="h-full flex items-center justify-center p-0 sm:p-6">
                       <div ref={lottieContainerRef} className="w-32 h-32 sm:w-40 sm:h-40 md:w-full md:h-full relative">
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={isDesktop ? { x, y, scale } : {}}>
-                          <div className="w-full h-full min-h-32 rounded-lg bg-[#F4F4F7] flex flex-col items-center justify-center text-center p-4"><p className="font-semibold">Tu marca hoy</p><p className="text-sm text-muted-foreground mt-2">5 piezas · 5 criterios</p></div>
+                          <img src="/animations/leva-sistema.svg" alt="Piezas sueltas que se ordenan en un sistema de marca" className="w-full h-auto" width="1200" height="800" />
                         </motion.div>
                       </div>
                     </CardContent>

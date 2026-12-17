@@ -23,6 +23,7 @@ const BusinessAccount = () => {
       heading: "Primero, saber dónde se fragmenta tu marca",
       description: "Auditamos tu marca y tu web punto por punto, con hallazgos verificables.",
       lottie: insights,
+      image: "/animations/leva-diagnostico.svg",
       link: "/audit-marca",
     },
     {
@@ -151,7 +152,7 @@ const BusinessAccount = () => {
             {/* Prominent Black Card - Foreground */}
             <AnimatePresence mode="wait">
               <div key={activeTab} aria-hidden="true">
-                <Lottie key={activeTab} animationData={tabs[activeTab].lottie} loop={true} />
+                {tabs[activeTab].image ? <img src={tabs[activeTab].image} alt="Diagnóstico de consistencia: las dimensiones de la marca se alinean" className="w-full h-auto" width="1264" height="1047" /> : <Lottie key={activeTab} animationData={tabs[activeTab].lottie} loop={true} />}
               </div>
             </AnimatePresence>
           </div>

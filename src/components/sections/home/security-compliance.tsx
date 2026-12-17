@@ -56,8 +56,8 @@ const SecurityCompliance = () => {
             delay={0.3}
           >
             <Button asChild>
-              <Link to="/audit-marca">
-                Auditar mi marca
+              <Link to="/contact">
+                Llamada de 30 minutos
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
@@ -94,7 +94,7 @@ const SecurityCompliance = () => {
           className="p-[27px] bg-revio-light-green flex flex-col md:flex-row items-center justify-center gap-3"
         >
           <p className="text-foreground text-lg text-center md:text-left max-w-[400px] md:max-w-full">
-            Lo que no vas a encontrar en Leva: logos aislados, webs aisladas ni video.
+            En Leva no vas a encontrar piezas de diseño aisladas, sino sistemas de marca con coherencia y estrategia.
           </p>
           <Button className="bg-foreground text-background hover:bg-foreground/90" asChild>
             <Link to="/#modelo">

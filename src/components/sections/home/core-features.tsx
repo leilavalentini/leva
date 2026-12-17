@@ -1,12 +1,9 @@
-import settlements from "@/assets/lottie/settled.json";
 import Container from "@/components/container";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { StaggerContainer } from "@/components/ui/motion/stagger";
-import Lottie from "@/components/lottie-animation";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const CoreFeatures = () => {
@@ -45,17 +42,6 @@ const CoreFeatures = () => {
             </AnimateOnView>
           </div>
 
-          <AnimateOnView
-            once
-            delay={0.4}
-          >
-            <Button asChild>
-              <Link to="/audit-marca">
-                Auditar mi marca
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </Button>
-          </AnimateOnView>
         </div>
 
         <div>
@@ -64,7 +50,7 @@ const CoreFeatures = () => {
             once
             y={40}
             delay={0.5}
-            className="rounded-2xl md:rounded-4xl p-6 md:p-12 lg:p-16 mb-4 overflow-hidden bg-black md:min-h-[597px] relative grid"
+            className="rounded-2xl md:rounded-4xl p-6 md:p-12 lg:p-16 overflow-hidden bg-black md:min-h-[597px] relative grid"
           >
             <div className="flex flex-col justify-between items-start h-full max-w-[427px]">
               <StaggerContainer>
@@ -82,9 +68,19 @@ const CoreFeatures = () => {
                   delay={0.4}
                   blur
                 >
-                  <p className="text-muted mb-8 leading-relaxed">
+                  <p className="text-muted mb-6 leading-relaxed">
                     [PRECIO] · entrega en [PLAZO]
                   </p>
+                </AnimateOnView>
+                <AnimateOnView
+                  once
+                  delay={0.45}
+                >
+                  <ul className="space-y-3 mb-8 text-white">
+                    {["Entrega en plazo o es gratis", "5 hallazgos verificables o no pagas", "Se descuenta de tu primer mes"].map(item => (
+                      <li key={item} className="flex items-center gap-3"><Check className="w-5 h-5 text-primary shrink-0" />{item}</li>
+                    ))}
+                  </ul>
                 </AnimateOnView>
               </StaggerContainer>
               <AnimateOnView
@@ -107,58 +103,6 @@ const CoreFeatures = () => {
             </AnimateOnView>
           </AnimateOnView>
 
-          {/* Small Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
-
-            <AnimateOnView
-              once
-              y={40}
-              delay={0.6}
-              className="lg:col-span-7 col-span-1"
-            >
-              <Card className="h-full">
-                <CardHeader className="flex justify-center items-center md:py-16 py-4 md:px-8 px-4">
-                  <ul className="max-w-[298px] w-full space-y-4">{["Entrega en plazo", "5 hallazgos verificables", "Se descuenta del primer mes"].map(item => <li key={item} className="flex items-center gap-3"><span className="text-primary text-xl">✓</span>{item}</li>)}</ul>
-                </CardHeader>
-                <CardContent className="mt-6 p-2 max-w-[420px]">
-                  <h3 className="h5 mb-2">
-                    Garantías
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Entrega en plazo o es gratis · 5 hallazgos verificables o no pagas · Se descuenta de tu primer mes.
-                  </p>
-                </CardContent>
-              </Card>
-            </AnimateOnView>
-
-            <AnimateOnView
-              once
-              y={40}
-              delay={0.7}
-              className="lg:col-span-5 col-span-1"
-            >
-              <Card className="h-full p-0">
-                <CardHeader className="flex justify-center items-center">
-                  <div aria-hidden="true">
-                    <Lottie
-                      animationData={settlements}
-                      loop={true}
-                    />
-                  </div>
-                </CardHeader>
-                <CardContent className="pt-6 pb-10 px-6 max-w-[420px]">
-                  <h3 className="h5 mb-2">
-                    ¿Tu web tiene tráfico pero no convierte?
-                  </h3>
-
-                  <p className="text-muted-foreground leading-relaxed">
-                    El CRO Audit te dice qué arreglar primero. Desde 450 €, en 72 h.
-                  </p>
-                  <Link to="/cro-audit" className="inline-block mt-4 font-medium">Ver CRO Audit →</Link>
-                </CardContent>
-              </Card>
-            </AnimateOnView>
-          </div>
         </div>
       </Container>
     </section>

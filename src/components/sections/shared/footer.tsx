@@ -35,7 +35,7 @@ const Footer = () => {
                 <span className="block mb-6 text-2xl font-bold tracking-tight">LEVA</span>
               </Link>
               <p className="text-muted">
-                Leva — De marca fragmentada a marca reconocible.
+                De marca fragmentada a marca reconocible.
               </p>
             </div>
 
@@ -95,7 +95,7 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             {/* Copyright */}
             <p className="text-sm text-muted-foreground text-center md:text-left">
-              © 2026 Leva by Leila Valentini · byleva.com
+              © 2026 Leva by Leila Valentini
             </p>
 
             {/* Legal Links */}

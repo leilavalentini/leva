@@ -15,6 +15,7 @@ const buttonVariants = cva(
         white: "bg-white text-primary hover:bg-primary hover:text-white border border-border",
         link: "text-muted-foreground bg-transparent hover:text-white underline-offset-4 hover:underline",
         outline: "bg-transparent border border-input hover:bg-accent hover:text-accent-foreground",
+        outlineLight: "bg-transparent border border-white/40 text-white hover:bg-white hover:text-black",
       },
       size: {
         default: "h-[46px] pl-4 pr-[14px] py-3",

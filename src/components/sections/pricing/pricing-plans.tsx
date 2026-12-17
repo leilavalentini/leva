@@ -3,17 +3,17 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, SquareCheck } from "lucide-react";
+import { ArrowRight, CircleCheck, CircleX } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export interface StudioPlan {
-  name: string; price: string; description: string; features: string[]; highlighted?: boolean; buttonLink: string; buttonText?: string;
+  name: string; price: string; description: string; features: string[]; notIncluded?: string[]; highlighted?: boolean; buttonLink: string; buttonText?: string;
 }
 interface PricingPlansProps { isAnnual?: boolean; setIsAnnual?: (value: boolean) => void; plans?: StudioPlan[]; }
 export const monthlyPlans: StudioPlan[] = [
- { name: "Web Growth", price: "desde [PRECIO]/mes", description: "[HORAS / MES]", features: ["Implementación del Top 10 del audit", "Iteraciones de conversión (CRO)", "Landings nuevas", "Branding aplicado a la web"], buttonLink: "/audit-marca" },
- { name: "Partner", price: "desde [PRECIO]/mes", description: "Marca + web + sesión estratégica mensual", features: ["Todo Web Growth y Brand Care", "Sesión estratégica mensual", "Prioridades definidas contigo"], highlighted: true, buttonLink: "/audit-marca" },
- { name: "Brand Care", price: "desde [PRECIO]/mes", description: "[HORAS / MES]", features: ["Comunicaciones y colaterales", "Branding aplicado", "Piezas para redes", "Mantenimiento del manual"], buttonLink: "/audit-marca" },
+ { name: "Web Growth", price: "desde [PRECIO]/mes", description: "[HORAS / MES]", features: ["Implementación del Top 10 del audit", "Iteraciones de conversión (CRO)", "Landings nuevas", "Branding aplicado a la web"], notIncluded: ["Estrategia de marca y manual", "Piezas para redes", "Video"], buttonLink: "/audit-marca" },
+ { name: "Partner", price: "desde [PRECIO]/mes", description: "Marca + web + sesión estratégica mensual", features: ["Todo Web Growth y Brand Care", "Sesión estratégica mensual", "Prioridades definidas contigo"], notIncluded: ["Video"], highlighted: true, buttonLink: "/audit-marca" },
+ { name: "Brand Care", price: "desde [PRECIO]/mes", description: "[HORAS / MES]", features: ["Comunicaciones y colaterales", "Branding aplicado", "Piezas para redes", "Mantenimiento del manual"], notIncluded: ["Implementación y CRO en la web", "Landings nuevas", "Video"], buttonLink: "/audit-marca" },
 ];
 
 const PricingPlans = ({ plans = monthlyPlans }: PricingPlansProps) => {
@@ -49,11 +49,24 @@ const PricingPlans = ({ plans = monthlyPlans }: PricingPlansProps) => {
                     <ul className="space-y-[14px] flex-1">
                       {plan.features.map((feature, featureIndex) => (
                         <li key={featureIndex} className="flex items-start gap-2.5">
-                          <SquareCheck className="w-5 h-5 mt-1 text-primary shrink-0" />
+                          <CircleCheck className="w-5 h-5 mt-1 text-[#16A34A] shrink-0" />
                           <span className="md:text-lg text-base text-foreground">{feature}</span>
                         </li>
                       ))}
                     </ul>
+                    {plan.notIncluded && plan.notIncluded.length > 0 && (
+                      <>
+                        <h3 className="text-lg font-medium mt-6 mb-4">No incluye</h3>
+                        <ul className="space-y-[14px]">
+                          {plan.notIncluded.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5">
+                              <CircleX className="w-5 h-5 mt-1 text-[#E0245E] shrink-0" />
+                              <span className="md:text-lg text-base text-muted-foreground">{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
                   </div>
                   <Button
                     variant={plan.highlighted ? "default" : "white"}

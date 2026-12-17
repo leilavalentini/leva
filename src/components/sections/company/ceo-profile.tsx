@@ -10,7 +10,7 @@ const CEOProfile = () => {
                 {/* Left Column - CEO Image */}
                 <AnimateOnView delay={0.2} className="w-full max-w-[444px]">
                     <div className="w-full aspect-[444/513] max-w-[444px] mx-auto lg:mx-0 rounded-3xl overflow-hidden relative group bg-gradient-to-br from-primary/20 to-primary/5">
-                        <div className="w-full h-full bg-[#F4F4F7] flex items-center justify-center text-muted-foreground">Foto de Leila</div>
+                        <img src="/images/leva/leila-valentini.webp" alt="Leila Valentini, fundadora de Leva" className="w-full h-full object-cover" width="1000" height="1250" loading="lazy" />
                     </div>
                 </AnimateOnView>
 

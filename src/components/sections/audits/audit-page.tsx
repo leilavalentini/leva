@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import FeatureCard from "@/components/ui/feature-card";
+import { Image as ImageIcon, Megaphone, MessageCircle, Palette, PenTool, Type } from "lucide-react";
 import { AnimateOnView } from "@/components/ui/motion/animate-on-view";
 import { StaggerContainer } from "@/components/ui/motion/stagger";
 import { ArrowRight, Check } from "lucide-react";
@@ -60,7 +61,7 @@ const AuditPage = ({ cro = false }: { cro?: boolean }) => {
           <StaggerContainer className="flex flex-col sm:flex-row items-center justify-center gap-4"><AnimateOnView delay={0.4}><Button asChild><Link to="/contact">{primaryLabel}<ArrowRight className="w-5 h-5" /></Link></Button></AnimateOnView><AnimateOnView delay={0.5}><Button variant="outline" asChild><Link to={`${cro ? "/cro-audit" : "/audit-marca"}#muestra`}>Ver un audit real</Link></Button></AnimateOnView></StaggerContainer>
         </Container>
       </section>
-      {cro ? <section className="md:pt-20 xl:pt-32 pt-12"><Container><Header badge="CRO Audit" title="Elige el nivel" /></Container><PricingPlans plans={croPlans} /><Container><p className="text-center text-muted-foreground mb-12">Niveles a confirmar.</p></Container></section> : <section className={sectionStyle}><Container><Header badge="Qué revisamos" title="Qué revisamos" /><div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-4">{["Logo", "Color", "Tipografía", "Tono", "Mensaje", "Imagen"].map((title, i) => <AnimateOnView key={title} y={40} delay={i * 0.1}><FeatureCard title={title} icon={`/images/icons/${["star", "arrow", "tag", "globe", "growth-arrow", "bank"][i]}.svg`} description="En web, redes, LinkedIn, presentaciones y email." /></AnimateOnView>)}</div></Container></section>}
+      {cro ? <section className="md:pt-20 xl:pt-32 pt-12"><Container><Header badge="CRO Audit" title="Elige el nivel" /></Container><PricingPlans plans={croPlans} /><Container><p className="text-center text-muted-foreground mb-12">Niveles a confirmar.</p></Container></section> : <section className={sectionStyle}><Container><Header badge="Qué revisamos" title="Qué revisamos" /><div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-4">{["Logo", "Color", "Tipografía", "Tono", "Mensaje", "Imagen"].map((title, i) => <AnimateOnView key={title} y={40} delay={i * 0.1}><FeatureCard title={title} icon={[PenTool, Palette, Type, MessageCircle, Megaphone, ImageIcon][i]} description="En web, redes, LinkedIn, presentaciones y email." /></AnimateOnView>)}</div></Container></section>}
       <section id="muestra" className={sectionStyle}>
         <Container><Header badge="Qué recibes" title="Qué recibes" />
           <AnimateOnView y={40} className="rounded-2xl md:rounded-4xl p-6 md:p-12 lg:p-16 overflow-hidden bg-black md:min-h-[597px] relative grid">
